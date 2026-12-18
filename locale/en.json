@@ -1,0 +1,9 @@
+{
+  "meta": {
+    "title": "WorkBuddy gateway console",
+    "description": "Shows a local WorkBuddy/WB2API gateway and its multi-account health as a live sidebar dot (red gateway offline / orange all accounts down or empty pool / yellow partial accounts abnormal / green all healthy / grey loading; severity red > orange > yellow > green). Open a DSH-themed panel for account and usage overview, copy the gateway key, or launch the full console in your browser. Also registers a WorkBuddy (free quota / credits) model provider whose catalog comes from the gateway /v1/models: in the plugin config card's Models and order section, tick models, drag the ⋮⋮ handle to reorder, and set custom display names, then click Save model settings at the bottom. On first use, enter the API key (base URL defaults to http://127.0.0.1:3012) and click Save and fetch models; when the connection is saved unchanged the button reads Refetch models. Requires a locally running wb2api gateway.",
+    "detail": "docs/DETAIL.md"
+  },
+  "nav": "WorkBuddy gateway",
+  "title": "WorkBuddy gateway"
+}

@@ -1,0 +1,6 @@
+- insert:
+    - id: dsh-wb2api-console
+      name: dsh-wb2api-console
+      config:
+        baseURL: http://127.0.0.1:3012
+        apiKey: ''

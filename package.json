@@ -1,0 +1,35 @@
+{
+  "name": "dsh-wb2api-console",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "DSH 左侧菜单显示本机 wb2api 网关状态与账号用量概览，注册 WorkBuddy 模型 provider（模型目录来自网关 /v1/models，可在配置卡片中选择、排序、重命名），可复制网关密钥并在系统浏览器打开完整控制台。",
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "^3.18.1",
+    "@deepseek-ai/dsh-client-ui-primitives": ">=0.3.0-rc.1 <0.4.0-0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "README.md",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}
