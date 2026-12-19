@@ -26,8 +26,8 @@
         "zh": "WorkBuddy 网关控制台"
       },
       "description": {
-        "en": "Shows local WorkBuddy gateway health and account usage in DSH, and registers a WorkBuddy model provider with selectable, sortable models and custom display names.",
-        "zh": "在 DSH 中显示本机 WorkBuddy 网关状态与账号用量概览，并注册 WorkBuddy 模型 provider，可勾选、排序和自定义模型显示名。"
+        "en": "Shows local WorkBuddy gateway health and account usage in DSH, with actionable disabled-account reasons, and registers a WorkBuddy model provider with selectable, sortable models and custom display names.",
+        "zh": "在 DSH 中显示本机 WorkBuddy 网关状态与账号用量概览，账号禁用时显示可操作的原因，并注册 WorkBuddy 模型 provider，可勾选、排序和自定义模型显示名。"
       },
       "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2Ij4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMzYjZmZTAiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPCEtLSByb3V0ZXIgYm9keSAtLT4KICAgIDxyZWN0IHg9IjYiIHk9IjE3IiB3aWR0aD0iMjQiIGhlaWdodD0iMTEiIHJ4PSIyLjYiLz4KICAgIDwhLS0gYW50ZW5uYXMgLS0+CiAgICA8cGF0aCBkPSJNMTEgMTdWOSIvPgogICAgPHBhdGggZD0iTTI1IDE3VjkiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMTEiIGN5PSI4IiByPSIxLjgiIGZpbGw9IiMzYjZmZTAiLz4KICA8Y2lyY2xlIGN4PSIyNSIgY3k9IjgiIHI9IjEuOCIgZmlsbD0iIzNiNmZlMCIvPgogIDwhLS0gZnJvbnQgTEVEcyAvIHBvcnRzIC0tPgogIDxjaXJjbGUgY3g9IjExIiBjeT0iMjIuNSIgcj0iMS41IiBmaWxsPSIjM2I2ZmUwIi8+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSIyMi41IiByPSIxLjUiIGZpbGw9IiMzYjZmZTAiIG9wYWNpdHk9IjAuNTUiLz4KICA8cGF0aCBkPSJNMjEgMjIuNWg2IiBmaWxsPSJub25lIiBzdHJva2U9IiMzYjZmZTAiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==",
       "author": "liaoyizhi",
@@ -46,12 +46,12 @@
       },
       "versions": [
         {
-          "version": "1.0.0",
-          "publishTimestamp": 1797606193,
+          "version": "1.1.0",
+          "publishTimestamp": 1797670062,
           "source": {
             "type": "git",
             "url": "https://github.com/liaoyizhi/dsh-wb2api-console",
-            "commit": "1ec82890a26e364bc37fc0a19e2ed35f7d97e48c"
+            "commit": "c0349e75566065461ba454b3af7df8e66e6e4a73"
           },
           "engines": {
             "dsh": "^0.3.0-rc.3"
