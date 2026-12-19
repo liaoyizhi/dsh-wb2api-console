@@ -1,6 +1,6 @@
 {
   "name": "dsh-wb2api-console",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "description": "DSH 左侧菜单显示本机 wb2api 网关状态与账号用量概览，注册 WorkBuddy 模型 provider（模型目录来自网关 /v1/models，可在配置卡片中选择、排序、重命名），可复制网关密钥并在系统浏览器打开完整控制台。",
   "engines": {

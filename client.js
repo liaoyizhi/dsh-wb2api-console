@@ -81,6 +81,29 @@ window.__ModuleLoader__.load({
       return true;
     }
 
+    // Turn a gateway account reason into a short, actionable hint. The raw
+    // value is kept for the title attribute so the exact upstream text is
+    // still available on hover.
+    function accountReason(a) {
+      const raw = typeof (a && (a.disabled_reason || a.reason)) === 'string'
+        ? String(a.disabled_reason || a.reason).trim()
+        : '';
+      if (!raw) return { raw: '', text: '' };
+      if (/12153|refresh token revoked/i.test(raw)) {
+        return { raw, text: '凭证被吊销（12153），需在网关重新登录账号' };
+      }
+      if (/11140|request illegal/i.test(raw)) {
+        return { raw, text: '账号级风控（11140），需申诉或换号' };
+      }
+      if (/积分不足|402/.test(raw)) {
+        return { raw, text: '余额不足，需签到' };
+      }
+      if (/429|soft_rate/i.test(raw)) {
+        return { raw, text: '限流冷却中，会自动恢复' };
+      }
+      return { raw, text: raw.length > 64 ? raw.slice(0, 64) + '…' : raw };
+    }
+
     // Status level for the sidebar dot. Severity: offline(red) > err(orange)
     // > warn(yellow) > ok(green) > idle(grey).
     //   offline -> gateway unreachable / probe failed (most severe: nothing works)
@@ -1015,8 +1038,15 @@ window.__ModuleLoader__.load({
             : accounts.map((a) => h('div', { className: 'wb2c-row', key: a.uid },
                 h('span', { style: { fontWeight: 600 } }, a.nickname || a.uid.slice(0, 8)),
                 h('span', { className: 'wb2c-tag' }, a.realm || '-'),
-                h('span', { className: 'wb2c-tag ' + (a.disabled ? 'wb2c-err' : (a.cooling ? 'wb2c-warn' : 'wb2c-ok')) },
-                  a.disabled ? '已禁用' : (a.cooling ? '冷却中' : '健康')),
+                (() => {
+                  const reason = accountReason(a);
+                  const label = a.disabled ? '已禁用' : (a.cooling ? '冷却中' : '健康');
+                  return h('span', {
+                    className: 'wb2c-tag ' + (a.disabled ? 'wb2c-err' : (a.cooling ? 'wb2c-warn' : 'wb2c-ok')),
+                    title: reason.raw || undefined,
+                    style: { maxWidth: 300, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+                  }, label + (reason.text ? ' · ' + reason.text : ''));
+                })(),
                 h('span', null, '积分 ' + fmtNum(a.credits)),
                 h('span', null, '请求 ' + fmtNum(a.token_usage && a.token_usage.request_count)),
                 h('span', null, 'Token ' + fmtNum(a.token_usage && a.token_usage.total_tokens)),
@@ -1117,11 +1147,15 @@ window.__ModuleLoader__.load({
           const accounts = (snap.status && Array.isArray(snap.status.accounts)) ? snap.status.accounts : [];
           const healthyCount = accounts.filter(accountHealthy).length;
           const badCount = accounts.length - healthyCount;
+          const firstReason = accounts.length > 0
+            ? accountReason(accounts.find(a => !accountHealthy(a))).text
+            : '';
+          const reasonSuffix = firstReason ? ' · ' + firstReason : '';
           if (level === 'offline') return '网关状态：无法连接（连续 ' + (snap.failures || 0) + ' 次探测失败）' + (snap.error ? ' · ' + snap.error : '');
           if (snap.loading && !snap.status) return '网关状态：连接中…';
           if (level === 'ok') return '网关状态：全部正常（' + healthyCount + ' 个账号）';
-          if (level === 'warn') return '网关状态：' + healthyCount + ' 正常 / ' + badCount + ' 异常';
-          if (level === 'err') return '网关状态：无可用账号（' + badCount + ' 个异常）';
+          if (level === 'warn') return '网关状态：' + healthyCount + ' 正常 / ' + badCount + ' 异常' + reasonSuffix;
+          if (level === 'err') return '网关状态：无可用账号（' + badCount + ' 个异常）' + reasonSuffix;
           return 'WorkBuddy 网关';
         }
 
